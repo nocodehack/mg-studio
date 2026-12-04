@@ -69,6 +69,14 @@ MG Studio is free. The animation is done by **Claude Code** (a paid Claude plan;
 
 ## Install
 
+**One line with Claude Code:** open Claude Code in any folder and paste:
+
+```
+Install MG Studio from https://github.com/nocodehack/mg-studio : clone it, check I have Node.js 22+ and Chrome, then start it and open http://127.0.0.1:4400
+```
+
+Or by hand:
+
 **You need:** Windows 10 or 11 (macOS and Linux should work but are not tested yet), [Node.js 22+](https://nodejs.org), Google Chrome, and **one** AI engine:
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) on a paid Claude plan: `npm install -g @anthropic-ai/claude-code`, then run `claude` once and log in.
 - or [Codex CLI](https://github.com/openai/codex) on a ChatGPT plan: `npm install -g @openai/codex`, then `codex login`.
