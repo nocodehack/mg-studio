@@ -1,0 +1,29 @@
+.story-views{margin:0 0 20px;gap:6px}.frame-group{margin-bottom:28px}.frame-group h3{margin:0 0 12px}
+#playerView{position:relative;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;background:var(--work);color:var(--ink)}
+#playerView .player-screen{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+#playerView .stage{flex:none;width:min(100cqw,calc(100cqh * var(--film-ratio,1.777778)));max-height:100%}
+.stagefit>#playerView .player-controls{display:none}
+.player-controls{flex:none;padding:12px 18px;background:var(--work);z-index:8;transition:opacity .2s}
+.player-controls .row{align-items:center;gap:8px}.player-controls .btn{font-size:13px}.player-controls #playerTime{font-size:13px;color:var(--muted)}
+.player-controls .sp,#beatReview header .sp{flex:1}
+.player-seek{position:relative;margin:0 8px 12px;height:28px;display:flex;align-items:center}
+#playerSeek{position:relative;z-index:2;width:100%;height:24px;margin:0;cursor:pointer;accent-color:var(--blue)}
+#beatMarkers{position:absolute;inset:0 8px;pointer-events:none;z-index:3}#beatMarkers i{position:absolute;top:3px;height:22px;border-left:2px solid var(--ink);opacity:.7}
+#seekTip{position:absolute;bottom:36px;transform:translateX(-50%);white-space:nowrap;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);z-index:5;font-size:13px;pointer-events:none}
+#playerView:fullscreen{width:100%;height:100%;padding:0;display:flex}
+#playerView:fullscreen .player-controls{display:block;position:absolute;bottom:0;left:0;right:0;padding:24px 32px;background:linear-gradient(transparent,var(--work) 40%)}
+#playerView:fullscreen.controls-hidden{cursor:none}#playerView:fullscreen.controls-hidden .player-controls{opacity:0;pointer-events:none}
+#beatReview{padding:22px;width:min(1440px,96vw);height:min(820px,94vh);max-width:96vw;max-height:94vh;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+#beatReview::backdrop{background:rgba(0,0,0,.75)}#beatReview[open]{display:flex;flex-direction:column;gap:18px}#beatReview header{align-items:center;gap:8px}#beatReview h2{margin:0;font-size:22px}
+.review-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}.review-layout aside{overflow:auto;padding-right:4px}.review-layout h3{font-size:19px;margin:0 0 8px}#reviewScreen{min-height:0}
+#reviewForm label,.player-note label,#rangePopover label{display:grid;gap:9px;font-size:14px}#reviewText,#playerNoteText,#rangeText,.review-note textarea{width:100%;resize:vertical;min-height:68px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;box-sizing:border-box;background:var(--card);color:var(--ink)}
+#reviewSaved{font-size:12px;color:var(--blue)}.review-note{display:grid;gap:6px;margin-top:18px;color:var(--muted);font-size:12px}.review-note textarea{font-size:14px;color:var(--ink)}
+.player-note{position:absolute;bottom:110px;right:24px;width:min(360px,calc(100% - 48px));padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:10}.player-note .row{margin-top:12px;gap:8px}
+#selectionAction{position:fixed;z-index:15;display:flex;align-items:center;gap:8px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.selection-ask{background:none;border:0;color:var(--muted);font:inherit;font-size:10px;cursor:pointer;padding:4px}.selection-ask:hover{color:var(--blue)}
+#rangePopover{position:fixed;margin:0;width:300px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6)}#rangePopover .row{margin-top:10px;gap:8px}
+.mini-player{aspect-ratio:auto;height:330px}.mini-player #playerView{border-radius:8px;overflow:hidden}.mini-player .player-controls{padding:8px}.mini-player #playerTime{display:none}.mini-player #playerFull{display:none}
+html .pip-document{height:100vh;margin:0;overflow:hidden}.pip-document #playerView{height:100vh}.pip-document #playerFull{display:none}
+@media(max-width:900px){.review-layout{grid-template-columns:1fr;overflow:auto;grid-template-rows:minmax(280px,1fr) auto}.review-layout aside{overflow:visible}.player-controls #playerTime{max-width:170px}.player-controls .btn{padding:7px}}
+/* captions ride above the full-screen controls while they show, and drop back when the controls hide */
+#playerView:fullscreen .cap{bottom:120px;transition:bottom .2s ease}#playerView:fullscreen.controls-hidden .cap{bottom:5%}

@@ -1,0 +1,94 @@
+/* MG Studio theme (3 Dec): the logo look. Near-black #0B0B0D, warm orange glow, orange tile accent #FF7A3D -> #E8471A.
+   Loaded after the mock's <style>; the "html" prefixes beat the styles projects.js / chat.js inject later at runtime. */
+:root{--paper:#0B0B0D;--card:#141417;--lane:#101013;--line:#27252A;--ink:#F3F0EB;--muted:#A39D95;--tag:#1C1B1F;
+--work:#08080A;--work2:#161519;--workink:#A39D95;--blue:#FF7A3D;--blue-d:#FF8F5C;--lime:#1F1E22;--yel:#1F1E22;--red:#F0503C;
+--ok:#55B97F;--warn:#E3A93E;--glow:255,106,43;
+--tile:linear-gradient(160deg,#FF8A4C 0%,#FF7A3D 35%,#E8471A 100%);
+--raise:linear-gradient(180deg,#1C1B20,#151418);
+--hi:inset 0 1px 0 rgba(255,255,255,.06);
+--font:'Segoe UI Variable Text','Segoe UI Variable',Inter,'Segoe UI',system-ui,-apple-system,sans-serif}
+html body{background:radial-gradient(1100px 380px at 50% -170px,rgba(var(--glow),.17),transparent 72%),#0B0B0D;color:var(--ink)}
+::selection{background:rgba(var(--glow),.35)}
+:focus-visible{outline:2px solid #FF7A3D;outline-offset:2px}
+
+/* header: lit glass strip over the glow, the orange tile as the brand mark */
+html .top{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0))!important;border-bottom-color:rgba(255,255,255,.06)!important;box-shadow:0 1px 0 rgba(0,0,0,.6)!important}
+html .top::before{content:"";flex:none;width:26px;height:26px;margin-right:-4px;border-radius:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ctext x='15' y='20.5' text-anchor='middle' font-family='Segoe UI,Arial' font-weight='900' font-size='13' letter-spacing='-.6' fill='%23150A05'%3EMG%3C/text%3E%3C/svg%3E") center/100% no-repeat,var(--tile);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(var(--glow),.35)}
+html .proj b{color:#fff;font-weight:650!important;letter-spacing:-.01em!important}
+html .proj span{color:var(--muted)}
+
+/* raised surfaces: soft inner highlight + depth (beats the calm theme's box-shadow:none) */
+html .btn,html .chip,html .modes,html .x,html .ptabs i,html kbd{background:var(--raise);border-color:rgba(255,255,255,.08)!important;box-shadow:var(--hi),0 1px 2px rgba(0,0,0,.4)!important;color:var(--ink)}
+html .btn:hover,html .chip:hover{background:linear-gradient(180deg,#25232A,#1B1A1F);border-color:rgba(255,255,255,.14)!important}
+html .btn.blue,html .bellpanel button,html .fb .go{background:var(--tile);color:#160A04;border-color:#E8471A!important;font-weight:650!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 4px 16px rgba(var(--glow),.32),0 1px 2px rgba(0,0,0,.5)!important}
+html .btn.blue:hover,html .bellpanel button:hover,html .fb .go:hover{background:linear-gradient(160deg,#FF9A62,#FF8148 40%,#F0551F);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 22px rgba(var(--glow),.45)!important}
+html .btn.blue:disabled{box-shadow:none!important;filter:saturate(.6)}
+html .btn.yel{background:linear-gradient(180deg,rgba(var(--glow),.14),rgba(var(--glow),.06));color:#FFA071;border-color:rgba(255,122,61,.55)!important;box-shadow:inset 0 1px 0 rgba(255,170,120,.18),0 0 18px rgba(var(--glow),.12)!important}
+html .btn.yel:hover{background:linear-gradient(180deg,rgba(var(--glow),.24),rgba(var(--glow),.1));color:#FFB48E}
+html .x:hover{background:var(--red);color:#fff}
+
+/* selected = lifted pill with an orange edge */
+html .modes{padding:2px;border-radius:12px;gap:2px;background:#0F0F12;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.04)!important}
+html .modes button{border:0!important;border-radius:9px;color:var(--muted);padding:6px 13px}
+html .modes button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+html .chip[aria-pressed="true"],html .modes button[aria-selected="true"],html .ptabs button[aria-selected="true"],html .ovl-row .chip[aria-pressed="true"],html .work .chip[aria-pressed="true"],html #projBtn[aria-pressed="true"],html .reftabs .chip[aria-pressed="true"]{background:linear-gradient(180deg,#2B2A30,#211F25);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 0 #FF7A3D,0 2px 8px rgba(0,0,0,.45)!important}
+html .ptabs button{color:var(--muted)}html .ptabs button:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+html .ptabs i{background:rgba(var(--glow),.16);color:#FFB08A;box-shadow:none!important;border:0!important}
+
+/* cards, panels, dialogs */
+html .card,html .pcard,html .note,html .box,html .ck,html .draft,html .bcard,html .scard,html .jopt,html .vrow,html .refnow,html .doc,html .fr{background:linear-gradient(180deg,#17161A,#121114);border-color:rgba(255,255,255,.07)!important;box-shadow:var(--hi),0 10px 28px -12px rgba(0,0,0,.7)!important}
+html .card:hover,html .pcard:hover,html .scard:hover,html .fr:hover{border-color:rgba(255,122,61,.45)!important;box-shadow:var(--hi),0 0 0 1px rgba(255,122,61,.15),0 14px 34px -12px rgba(var(--glow),.25)!important}
+html .pcard.open,html .scard.on{outline:1.5px solid #FF7A3D}
+html .empty,html .ghost,html .pnew,html .addbeat,html .drop{background:rgba(255,255,255,.012)!important;border-color:rgba(255,255,255,.12)!important}
+html .pnew:hover,html .addbeat:hover,html .drop.over{border-color:rgba(255,122,61,.6)!important;color:var(--ink)}
+html .pnew b{color:#FF8F5C}
+html .ck:hover{background:linear-gradient(180deg,#1E1C21,#17161A)}
+html .bnum,html .c-num{background:var(--tile);color:#160A04;font-weight:700!important;border-color:#E8471A!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 3px 10px rgba(var(--glow),.3)!important}
+html .c-time{background:rgba(11,11,13,.82);border-color:rgba(255,255,255,.1)!important;color:var(--ink)}
+html .c-body p b{color:#FF8F5C}
+html .tagb.Big,html .ck .q.Big{color:#FF9A66;border-color:rgba(255,122,61,.6)!important}
+html .n-time{background:rgba(var(--glow),.12);color:#FFB08A}html .n-time:hover{background:#FF7A3D;color:#160A04}
+html dialog.np,html dialog.fb{background:linear-gradient(180deg,#1A191D,#121115);color:var(--ink);border-color:rgba(255,255,255,.08)!important;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.65),0 0 120px -30px rgba(var(--glow),.25)!important}
+html dialog.np::backdrop,html dialog.fb::backdrop{background:radial-gradient(60% 50% at 50% 40%,rgba(var(--glow),.08),transparent),rgba(4,4,5,.72);backdrop-filter:blur(3px)}
+html .tmenu,html .bellpanel{background:linear-gradient(180deg,#1A191D,#131216);border-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.6)!important}
+html .tmenu button:hover,html .tmenu button:focus-visible{background:rgba(var(--glow),.1)}
+html .fb .kinds button[aria-pressed=true]{border-color:#FF7A3D;background:rgba(var(--glow),.12)}
+html .bell,html .fbbtn{background:var(--raise);border-color:rgba(255,255,255,.08);color:#D6D1CA;box-shadow:var(--hi)}
+html .bell:hover,html .fbbtn:hover{border-color:#FF7A3D}
+
+/* inputs */
+html dialog.np input:not([type=radio]):not([type=checkbox]){padding:9px 11px;border-radius:10px}
+html body textarea,html body input[type=text],html body input:not([type]),html body input[type=number],html body select{background:#0C0C0E!important;color:var(--ink)!important;border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.55)!important}
+html body textarea:focus,html body input:focus,html body select:focus{border-color:rgba(255,122,61,.65)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.55),0 0 0 3px rgba(var(--glow),.16)!important;outline:0}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#FF7A3D}
+
+/* edit: stage sits in a soft warm glow */
+html .work{background:radial-gradient(55% 60% at 50% 42%,rgba(var(--glow),.11),transparent 72%),#08080A}
+html .stage{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -20px rgba(0,0,0,.9),0 0 90px -20px rgba(var(--glow),.22)!important;border-radius:6px}
+html .panel,html .tl,html .tl-body,html .tl-labels,html .pfoot,html .finish{background:#0D0D0F}
+html .panel{box-shadow:inset 1px 0 0 rgba(255,255,255,.03)!important}
+html .pfoot{background:linear-gradient(180deg,#121114,#0D0D0F)}
+html .tl-scroll{background:#0A0A0C}
+html .splitter{background:#0D0D0F}html .splitter::after{background:#45403C}html .splitter:hover,html .splitter:focus-visible{background:#1A1714}html .splitter:hover::after{background:#FF7A3D}
+html .blk{background:linear-gradient(180deg,#201F24,#1A191D)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+html .blk:not(.approved):not(.needs):not(.planned){border-left-color:#6E6862!important}
+html .blk.sel,html .draft[aria-pressed="true"],html .card.over{outline:1.5px solid #FF7A3D!important;box-shadow:0 0 14px rgba(var(--glow),.3)!important}
+html .selection-band{background:linear-gradient(180deg,rgba(var(--glow),.22),rgba(var(--glow),.12));border-left:2px solid #FF8A4C!important;border-right:2px solid #FF8A4C!important}
+html .selection-bar{background:linear-gradient(180deg,#1E1612,#17120F)}
+html #ph{background:#FF7A3D;box-shadow:0 0 10px rgba(var(--glow),.7)!important}
+/* the hint text says "white handle": the grip stays white, the line is orange */
+html #ph::before{background:#FFF6F0;box-shadow:0 0 0 1px rgba(255,122,61,.8),0 2px 10px rgba(var(--glow),.6)}
+html .area{border-color:#FF7A3D!important;background:rgba(var(--glow),.16)}html .area b{background:#FF7A3D;color:#160A04}
+html .pin,html .pin.Big{background:#FF7A3D;color:#160A04}
+html .lane.voice .w.cur{color:#FFB08A}
+html .mini-player{background:#08080A;border-color:rgba(255,255,255,.1)!important;box-shadow:0 20px 50px rgba(0,0,0,.7)!important}
+
+/* usage meter + job pill */
+html .u-bar{background:#0F0F12;border-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)!important}
+html .u-bar i{background:linear-gradient(180deg,#EDE8E1,#C9C3BB)}html .u-bar i+i{background:var(--tile)}
+html .jobpill{background:var(--raise);border-color:rgba(255,255,255,.08);box-shadow:var(--hi)}
+html .jobpill i{background:#FF7A3D;box-shadow:0 0 8px rgba(var(--glow),.8)}
+
+/* scrollbars */
+*{scrollbar-color:#3B3733 #0D0D0F}
+::-webkit-scrollbar-track{background:#0D0D0F}::-webkit-scrollbar-thumb{background:#3B3733;border-color:#0D0D0F}::-webkit-scrollbar-thumb:hover{background:#5A4A40}

@@ -1,0 +1,57 @@
+{
+  "plan": "max5x",
+  "planScale": {
+    "pro": 5,
+    "max5x": 1,
+    "max20x": 0.25
+  },
+  "steps": {
+    "storyboard": {
+      "label": "Write the storyboard",
+      "model": "Opus",
+      "minutes": 1.8,
+      "five": 1,
+      "week": 0,
+      "usd": 0.71,
+      "measured": "2 runs on this PC"
+    },
+    "build": {
+      "label": "Build the film",
+      "model": "Opus",
+      "minutes": 13.8,
+      "five": 13,
+      "week": 1,
+      "usd": 3.23,
+      "measured": "2 runs on this PC"
+    },
+    "fix": {
+      "label": "One fix round (notes)",
+      "model": "Opus",
+      "minutes": 5.5,
+      "five": 3,
+      "week": 0,
+      "usd": 1.64,
+      "measured": "3 runs on this PC"
+    },
+    "draft": {
+      "label": "Draft render (low quality)",
+      "model": "none, on your PC",
+      "minutes": 1,
+      "five": 0,
+      "week": 0,
+      "usd": 0,
+      "measured": "measured 3 Dec, 30 s film"
+    },
+    "final4k": {
+      "label": "Final 4K render",
+      "model": "none, on your PC",
+      "minutes": 3.1,
+      "five": 0,
+      "week": 0,
+      "usd": 0,
+      "measured": "measured 3 Dec, 30 s film"
+    }
+  },
+  "tip": "Render a draft, fix everything on it, render 4K last. A 4K render costs no Claude usage, only PC time.",
+  "note": "Measured on a Max 5x plan. On Pro the same step uses about 5x more of your limit; on Max 20x about 4x less."
+}

@@ -1,0 +1,7 @@
+MG Studio
+Created by NoCodeHack (https://www.youtube.com/@nocodehack)
+
+Rendering, captions, transcription and the player use HyperFrames by HeyGen (https://github.com/heygen-com/hyperframes),
+installed by npx on your PC, not included here.
+Ready-made styles are fetched at run time from prompt-motion.com and cliptalk.pro and stay the work of their creators;
+they are not included in this repository.
